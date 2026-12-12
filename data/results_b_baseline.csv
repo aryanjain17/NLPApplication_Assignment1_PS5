@@ -1,0 +1,25 @@
+id,original,expected,predicted
+1,Please link my saving acount to UPI.,Please link my savings account to UPI.,Please link my saving account to UPI.
+2,मेरे बचत खात में पैसा जमा हुआ।,मेरे बचत खाते में पैसा जमा हुआ।,मेरे बचत खात में पैसा जमा हुआ।
+3,I sent money using एनईएफटी to the beneficiary.,I sent money using NEFT to the beneficiary.,I sent money using एनईएफटी to the beneficiary.
+4,The IFSC is required for NEFT transfer.,The IFSC is required for NEFT transfer.,The IFSC is required for NEFT transfer.
+5,मेरा SBI में बचत खाता है।,मेरा SBI में बचत खाता है।,मेरा SBI में बचत खाता है।
+6,Please update my KYC and आधार details.,Please update my KYC and Aadhaar details.,Please update my KYC and आधार details.
+7,The bank processed the tranfer through IMPS.,The bank processed the transfer through IMPS.,The bank processed the transfer through IMPS.
+8,I need to check my loan intrest rate.,I need to check my loan interest rate.,I need to check my loan interest rate.
+9,मेरे खाते में भुगतान प्राप्त हुआ।,मेरे खाते में भुगतान प्राप्त हुआ।,मेरे खाते में भुगतान प्राप्त हुआ।
+10,The customer entered wrong PAN number.,The customer entered the wrong PAN number.,The customer entered wrong PAN number.
+11,Transfer the amount to my benificiary.,Transfer the amount to my beneficiary.,Transfer the amount to my beneficiary.
+12,HDFC and एचडीएफसी बैंक are the same entity label here.,HDFC and HDFC Bank are the same entity label here.,HDFC and एचडीएफसी बैंक are the same entity label here.
+13,Please send my खाता विवरण for March.,Please send my account statement for March.,Please send my खाता विवरण for March.
+14,I want to open a चालू खाता.,I want to open a current account.,I want to open a चालू खाता.
+15,The NEFT payment requires an IFSC code.,The NEFT payment requires an IFSC code.,The NEFT payment requires an IFSC code.
+16,The customer mentioned an unknown fintech brand ZentroPay.,The customer mentioned an unknown fintech brand ZentroPay.,The customer mentioned an unknown fintech brand ZentroPay.
+17,मेरे ऋण पर ब्याज लगाया गया।,मेरे ऋण पर ब्याज लगाया गया।,मेरे ऋण पर ब्याज लगाया गया।
+18,Please debit my account for the EMI.,Please debit my account for the EMI.,Please debit my account for the EMI.
+19,The bank sent a message about an unknown product QwikRupee.,The bank sent a message about an unknown product QwikRupee.,The bank sent a message about an unknown product QwikRupee.
+20,मेरे खाते में पैसा ट्रांसफर करें।,मेरे खाते में पैसा ट्रांसफर करें।,मेरे खाते में पैसा ट्रांसफर करें।
+21,The beneficiary acount is linked with NEFT.,The beneficiary account is linked with NEFT.,The beneficiary acount is linked with NEFT.
+22,Please verify the लाभार्थी before payment.,Please verify the beneficiary before payment.,Please verify the लाभार्थी before payment.
+23,The word credit means a loan in this sentence.,The word credit means a loan in this sentence.,The word credit means a loan in this sentence.
+24,I received a credti alert from SBI.,I received a credit alert from SBI.,I received a credti alert from SBI.

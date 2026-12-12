@@ -1,0 +1,25 @@
+﻿id,original_sentence,expected_correction,error_category,language
+1,Please link my saving acount to UPI.,Please link my savings account to UPI.,nonword,English
+2,मेरे बचत खात में पैसा जमा हुआ।,मेरे बचत खाते में पैसा जमा हुआ।,nonword,Hindi
+3,I sent money using एनईएफटी to the beneficiary.,I sent money using NEFT to the beneficiary.,mixed,Mixed
+4,The IFSC is required for NEFT transfer.,The IFSC is required for NEFT transfer.,correct,English
+5,मेरा SBI में बचत खाता है।,मेरा SBI में बचत खाता है।,correct,Mixed
+6,Please update my KYC and आधार details.,Please update my KYC and Aadhaar details.,mixed,Mixed
+7,The bank processed the tranfer through IMPS.,The bank processed the transfer through IMPS.,nonword,English
+8,I need to check my loan intrest rate.,I need to check my loan interest rate.,nonword,English
+9,मेरे खाते में भुगतान प्राप्त हुआ।,मेरे खाते में भुगतान प्राप्त हुआ।,correct,Hindi
+10,The customer entered wrong PAN number.,The customer entered the wrong PAN number.,correct,English
+11,Transfer the amount to my benificiary.,Transfer the amount to my beneficiary.,nonword,English
+12,HDFC and एचडीएफसी बैंक are the same entity label here.,HDFC and HDFC Bank are the same entity label here.,alias,Mixed
+13,Please send my खाता विवरण for March.,Please send my account statement for March.,mixed,Mixed
+14,I want to open a चालू खाता.,I want to open a current account.,mixed,Mixed
+15,The NEFT payment requires an IFSC code.,The NEFT payment requires an IFSC code.,correct,English
+16,The customer mentioned an unknown fintech brand ZentroPay.,The customer mentioned an unknown fintech brand ZentroPay.,unseen_entity,English
+17,मेरे ऋण पर ब्याज लगाया गया।,मेरे ऋण पर ब्याज लगाया गया।,correct,Hindi
+18,Please debit my account for the EMI.,Please debit my account for the EMI.,correct,English
+19,The bank sent a message about an unknown product QwikRupee.,The bank sent a message about an unknown product QwikRupee.,unseen_entity,English
+20,मेरे खाते में पैसा ट्रांसफर करें।,मेरे खाते में पैसा ट्रांसफर करें।,correct,Hindi
+21,The beneficiary acount is linked with NEFT.,The beneficiary account is linked with NEFT.,nonword,English
+22,Please verify the लाभार्थी before payment.,Please verify the beneficiary before payment.,mixed,Mixed
+23,The word credit means a loan in this sentence.,The word credit means a loan in this sentence.,ambiguous,English
+24,I received a credti alert from SBI.,I received a credit alert from SBI.,nonword,English

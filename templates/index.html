@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intelligent Banking Spell Checker</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main class="wrap"><header><h1>Intelligent Banking Spell Checker</h1><p>English–Hindi • Context-aware • Knowledge Graph-assisted</p></header>
+<section class="panel"><label for="inputText">Enter text</label><textarea id="inputText" rows="6" placeholder="I have recived a tranfer in my bank acount."></textarea>
+<div class="controls"><select id="strategy"><option value="kg">Knowledge Graph enhanced</option><option value="baseline">Baseline (lexical + context)</option></select><button id="checkBtn">Check spelling</button></div></section>
+<section class="panel"><h2>Results</h2><p><b>Original:</b></p><div id="highlightedOriginal" class="highlight"></div><p><b>Plain text:</b> <span id="original"></span></p><p><b>Corrected:</b> <span id="corrected"></span></p><div id="details"></div></section>
+<footer>Suggestions are decision-support only. Review financial names and amounts before use.</footer></main>
+<script>
+document.getElementById('checkBtn').onclick=async()=>{const text=document.getElementById('inputText').value;
+const strategy=document.getElementById('strategy').value;
+const r=await fetch('/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,strategy})});
+const d=await r.json();document.getElementById('original').textContent=d.original_text;\nconst marked=document.getElementById('highlightedOriginal');marked.textContent='';\nlet chunks=d.original_text; d.tokens.forEach(t=>{const idx=chunks.indexOf(t.token); if(idx>=0){marked.append(document.createTextNode(chunks.slice(0,idx)));const span=document.createElement('mark');span.textContent=t.token;marked.append(span);chunks=chunks.slice(idx+t.token.length);}});marked.append(document.createTextNode(chunks));
+document.getElementById('corrected').textContent=d.corrected_text;
+const box=document.getElementById('details');box.innerHTML='';
+d.tokens.forEach(t=>{const el=document.createElement('div');el.className='item';
+el.innerHTML='<b>'+t.token+'</b> → <b>'+t.corrected+'</b> <small>('+t.status+')</small>';
+const ul=document.createElement('ul');(t.candidates||[]).forEach(c=>{const li=document.createElement('li');
+li.textContent=c.candidate+' | lexical '+c.lexical+' | context '+c.context+' | KG '+c.kg+' | final '+c.score;ul.appendChild(li);const choose=document.createElement('button');choose.textContent='Use '+c.candidate;choose.onclick=()=>{const current=document.getElementById('corrected').textContent;document.getElementById('corrected').textContent=current.replace(t.corrected,c.candidate);fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t.token,choice:c.candidate,decision:'select_alternative'})});};li.appendChild(choose);});
+el.appendChild(ul);const accept=document.createElement('button');accept.textContent='Accept';accept.onclick=()=>fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t.token,choice:t.corrected,decision:'accept'})});
+const reject=document.createElement('button');reject.textContent='Reject';reject.onclick=()=>fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t.token,choice:t.corrected,decision:'reject'})});
+el.append(accept,reject);box.appendChild(el);});};
+</script></body></html>

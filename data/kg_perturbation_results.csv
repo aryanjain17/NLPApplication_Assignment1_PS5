@@ -1,0 +1,6 @@
+case_id,sentence,candidate_A,candidate_B,removed_relationship,A_KG_before,A_KG_after,A_total_before,A_total_after,B_total_before,B_total_after,recommendation_before,recommendation_after
+P1,I need to link my saving account to UPI.,savings,current,ACC_SAV-SUPPORTS->PAY_UPI,1.0,0.75,0.82,0.795,0.736,0.736,savings,savings
+P2,The current account uses RTGS for large transfers.,current,savings,ACC_CUR-SUPPORTS->PAY_RTGS,1.0,0.75,0.82,0.795,0.736,0.736,current,current
+P3,NEFT transfer requires an IFSC code.,IFSC,PAN,PAY_NEFT-REQUIRES->ID_IFSC,1.0,0.75,0.82,0.795,0.736,0.736,IFSC,IFSC
+P4,The loan has an interest charge.,interest,EMI,PROD_LOAN-HAS_CHARGE->FEE_INTEREST,1.0,0.75,0.82,0.795,0.761,0.761,interest,interest
+P5,SBI offers a savings account.,SBI,HDFC,BANK_SBI-OFFERS->ACC_SAV,1.0,0.75,0.82,0.795,0.761,0.761,SBI,SBI

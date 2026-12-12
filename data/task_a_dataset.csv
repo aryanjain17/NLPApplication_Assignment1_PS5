@@ -1,0 +1,33 @@
+﻿id,original_sentence,expected_correction,error_category
+1,I have recived a tranfer in my bank acount.,I have received a transfer in my bank account.,nonword
+2,The benificiary details are incorrect.,The beneficiary details are incorrect.,nonword
+3,Please check my accont balnce.,Please check my account balance.,multiple
+4,My savingss account was opened yesterday.,My savings account was opened yesterday.,nonword
+5,The paymant is pending through UPI.,The payment is pending through UPI.,nonword
+6,I deposited money using NEFT.,I deposited money using NEFT.,correct
+7,Please send the statment for this month.,Please send the statement for this month.,nonword
+8,The custmer requested a refund.,The customer requested a refund.,nonword
+9,My loan interst rate changed.,My loan interest rate changed.,nonword
+10,The bank generated a reciept.,The bank generated a receipt.,nonword
+11,I have debit the customer account.,I have debited the customer account.,realword
+12,Please loose my account immediately.,Please close my account immediately.,realword
+13,The beneficiary received the transfer through IMPS.,The beneficiary received the transfer through IMPS.,correct
+14,SBI and HDFC Bank support digital banking.,SBI and HDFC Bank support digital banking.,propernoun
+15,The IFSC code is printed on the cheque.,The IFSC code is printed on the cheque.,correct
+16,My acount has sufficient balnce for EMI.,My account has sufficient balance for EMI.,multiple
+17,The tranction failed due to a network issue.,The transaction failed due to a network issue.,nonword
+18,I want to deposit cash at the branch.,I want to deposit cash at the branch.,correct
+19,The bank charged interst on my loan.,The bank charged interest on my loan.,nonword
+20,UPI transfer was successful.,UPI transfer was successful.,correct
+21,Please update my KYC using Aadhaar.,Please update my KYC using Aadhaar.,propernoun
+22,The payee name is misspelled.,The payee name is misspelled.,correct
+23,My curent acount is active.,My current account is active.,multiple
+24,The RTGS remittance was processed.,The RTGS remittance was processed.,correct
+25,I recieved a credt alert.,I received a credit alert.,multiple
+26,The bank sent an OTP to my mobile.,The bank sent an OTP to my mobile.,correct
+27,Please correct the benificary acount number.,Please correct the beneficiary account number.,multiple
+28,The cheque was deposited yesterday.,The cheque was deposited yesterday.,correct
+29,The customer asked for a statment and reciept.,The customer asked for a statement and receipt.,multiple
+30,My account balance is updated.,My account balance is updated.,correct
+31,The loan EMI is due tomorrow.,The loan EMI is due tomorrow.,correct
+32,I need a fund transfar to another bank.,I need a fund transfer to another bank.,nonword

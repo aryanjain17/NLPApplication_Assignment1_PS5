@@ -1,0 +1,33 @@
+id,original,expected,predicted
+1,I have recived a tranfer in my bank acount.,I have received a transfer in my bank account.,I have received a transfer in my bank account.
+2,The benificiary details are incorrect.,The beneficiary details are incorrect.,The beneficiary details are incorrect.
+3,Please check my accont balnce.,Please check my account balance.,Please check my accont balnce.
+4,My savingss account was opened yesterday.,My savings account was opened yesterday.,My savings account was opened yesterday.
+5,The paymant is pending through UPI.,The payment is pending through UPI.,The paymant is pending through UPI.
+6,I deposited money using NEFT.,I deposited money using NEFT.,I deposited money using NEFT.
+7,Please send the statment for this month.,Please send the statement for this month.,Please send the statement for this month.
+8,The custmer requested a refund.,The customer requested a refund.,The customer requested a refund.
+9,My loan interst rate changed.,My loan interest rate changed.,My loan interest rate changed.
+10,The bank generated a reciept.,The bank generated a receipt.,The bank generated a reciept.
+11,I have debit the customer account.,I have debited the customer account.,I have debited the customer account.
+12,Please loose my account immediately.,Please close my account immediately.,Please close my account immediately.
+13,The beneficiary received the transfer through IMPS.,The beneficiary received the transfer through IMPS.,The beneficiary received the transfer through IMPS.
+14,SBI and HDFC Bank support digital banking.,SBI and HDFC Bank support digital banking.,SBI and HDFC Bank support digital banking.
+15,The IFSC code is printed on the cheque.,The IFSC code is printed on the cheque.,The IFSC code is printed on the cheque.
+16,My acount has sufficient balnce for EMI.,My account has sufficient balance for EMI.,My acount has sufficient balnce for EMI.
+17,The tranction failed due to a network issue.,The transaction failed due to a network issue.,The tranction failed due to a network issue.
+18,I want to deposit cash at the branch.,I want to deposit cash at the branch.,I want to deposit cash at the branch.
+19,The bank charged interst on my loan.,The bank charged interest on my loan.,The bank charged interest on my loan.
+20,UPI transfer was successful.,UPI transfer was successful.,UPI transfer was successful.
+21,Please update my KYC using Aadhaar.,Please update my KYC using Aadhaar.,Please update my KYC using Aadhaar.
+22,The payee name is misspelled.,The payee name is misspelled.,The payee name is misspelled.
+23,My curent acount is active.,My current account is active.,My curent acount is active.
+24,The RTGS remittance was processed.,The RTGS remittance was processed.,The RTGS remittance was processed.
+25,I recieved a credt alert.,I received a credit alert.,I recieved a credt alert.
+26,The bank sent an OTP to my mobile.,The bank sent an OTP to my mobile.,The bank sent an OTP to my mobile.
+27,Please correct the benificary acount number.,Please correct the beneficiary account number.,Please correct the benificary acount number.
+28,The cheque was deposited yesterday.,The cheque was deposited yesterday.,The cheque was deposited yesterday.
+29,The customer asked for a statment and reciept.,The customer asked for a statement and receipt.,The customer asked for a statement and reciept.
+30,My account balance is updated.,My account balance is updated.,My account balance is updated.
+31,The loan EMI is due tomorrow.,The loan EMI is due tomorrow.,The loan EMI is due tomorrow.
+32,I need a fund transfar to another bank.,I need a fund transfer to another bank.,I need a fund transfer to another bank.

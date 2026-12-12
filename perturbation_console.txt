@@ -1,0 +1,16 @@
+['P1', 'I need to link my saving account to UPI.', 'savings', 'current', 'ACC_SAV-SUPPORTS->PAY_UPI', 1.0, 0.75, 0.82, 0.795, 0.736, 0.736, 'savings', 'savings']
+['P2', 'The current account uses RTGS for large transfers.', 'current', 'savings', 'ACC_CUR-SUPPORTS->PAY_RTGS', 1.0, 0.75, 0.82, 0.795, 0.736, 0.736, 'current', 'current']
+['P3', 'NEFT transfer requires an IFSC code.', 'IFSC', 'PAN', 'PAY_NEFT-REQUIRES->ID_IFSC', 1.0, 0.75, 0.82, 0.795, 0.736, 0.736, 'IFSC', 'IFSC']
+['P4', 'The loan has an interest charge.', 'interest', 'EMI', 'PROD_LOAN-HAS_CHARGE->FEE_INTEREST', 1.0, 0.75, 0.82, 0.795, 0.761, 0.761, 'interest', 'interest']
+['P5', 'SBI offers a savings account.', 'SBI', 'HDFC', 'BANK_SBI-OFFERS->ACC_SAV', 1.0, 0.75, 0.82, 0.795, 0.761, 0.761, 'SBI', 'SBI']
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.

@@ -1,0 +1,314 @@
+{
+  "entities": [
+    {
+      "id": "BANK_SBI",
+      "canonical": "SBI",
+      "aliases": [
+        "State Bank of India",
+        "भारतीय स्टेट बैंक"
+      ],
+      "type": "Bank"
+    },
+    {
+      "id": "BANK_HDFC",
+      "canonical": "HDFC Bank",
+      "aliases": [
+        "HDFC",
+        "एचडीएफसी बैंक"
+      ],
+      "type": "Bank"
+    },
+    {
+      "id": "BANK_ICICI",
+      "canonical": "ICICI Bank",
+      "aliases": [
+        "ICICI",
+        "आईसीआईसीआई बैंक"
+      ],
+      "type": "Bank"
+    },
+    {
+      "id": "ACC_SAV",
+      "canonical": "Savings Account",
+      "aliases": [
+        "savings",
+        "बचत खाता"
+      ],
+      "type": "Account"
+    },
+    {
+      "id": "ACC_CUR",
+      "canonical": "Current Account",
+      "aliases": [
+        "current",
+        "चालू खाता"
+      ],
+      "type": "Account"
+    },
+    {
+      "id": "PAY_UPI",
+      "canonical": "UPI",
+      "aliases": [
+        "Unified Payments Interface",
+        "यूपीआई"
+      ],
+      "type": "Payment"
+    },
+    {
+      "id": "PAY_NEFT",
+      "canonical": "NEFT",
+      "aliases": [
+        "National Electronic Funds Transfer",
+        "एनईएफटी"
+      ],
+      "type": "Payment"
+    },
+    {
+      "id": "PAY_RTGS",
+      "canonical": "RTGS",
+      "aliases": [
+        "Real Time Gross Settlement",
+        "आरटीजीएस"
+      ],
+      "type": "Payment"
+    },
+    {
+      "id": "PAY_IMPS",
+      "canonical": "IMPS",
+      "aliases": [
+        "Immediate Payment Service",
+        "आईएमपीएस"
+      ],
+      "type": "Payment"
+    },
+    {
+      "id": "ID_IFSC",
+      "canonical": "IFSC",
+      "aliases": [
+        "Indian Financial System Code",
+        "आईएफएससी"
+      ],
+      "type": "Identifier"
+    },
+    {
+      "id": "ID_KYC",
+      "canonical": "KYC",
+      "aliases": [
+        "Know Your Customer",
+        "ग्राहक को जानें"
+      ],
+      "type": "Compliance"
+    },
+    {
+      "id": "ID_PAN",
+      "canonical": "PAN",
+      "aliases": [
+        "Permanent Account Number",
+        "पैन"
+      ],
+      "type": "Identifier"
+    },
+    {
+      "id": "ID_AADHAAR",
+      "canonical": "Aadhaar",
+      "aliases": [
+        "आधार"
+      ],
+      "type": "Identifier"
+    },
+    {
+      "id": "TXN_DEBIT",
+      "canonical": "Debit",
+      "aliases": [
+        "डेबिट"
+      ],
+      "type": "Transaction"
+    },
+    {
+      "id": "TXN_CREDIT",
+      "canonical": "Credit",
+      "aliases": [
+        "क्रेडिट"
+      ],
+      "type": "Transaction"
+    },
+    {
+      "id": "TXN_TRANSFER",
+      "canonical": "Fund Transfer",
+      "aliases": [
+        "transfer",
+        "धन हस्तांतरण"
+      ],
+      "type": "Transaction"
+    },
+    {
+      "id": "PROD_LOAN",
+      "canonical": "Loan",
+      "aliases": [
+        "ऋण"
+      ],
+      "type": "Product"
+    },
+    {
+      "id": "PROD_EMI",
+      "canonical": "EMI",
+      "aliases": [
+        "Equated Monthly Instalment",
+        "ईएमआई"
+      ],
+      "type": "Product"
+    },
+    {
+      "id": "FEE_INTEREST",
+      "canonical": "Interest",
+      "aliases": [
+        "ब्याज"
+      ],
+      "type": "Charge"
+    },
+    {
+      "id": "DOC_CHEQUE",
+      "canonical": "Cheque",
+      "aliases": [
+        "check",
+        "चेक"
+      ],
+      "type": "Instrument"
+    },
+    {
+      "id": "ENT_BEN",
+      "canonical": "Beneficiary",
+      "aliases": [
+        "payee",
+        "लाभार्थी"
+      ],
+      "type": "EntityRole"
+    },
+    {
+      "id": "DOC_STATEMENT",
+      "canonical": "Account Statement",
+      "aliases": [
+        "statement",
+        "खाता विवरण"
+      ],
+      "type": "Document"
+    }
+  ],
+  "relationships": [
+    {
+      "source": "BANK_SBI",
+      "type": "OFFERS",
+      "target": "ACC_SAV"
+    },
+    {
+      "source": "BANK_SBI",
+      "type": "OFFERS",
+      "target": "ACC_CUR"
+    },
+    {
+      "source": "BANK_HDFC",
+      "type": "OFFERS",
+      "target": "ACC_SAV"
+    },
+    {
+      "source": "BANK_ICICI",
+      "type": "OFFERS",
+      "target": "ACC_CUR"
+    },
+    {
+      "source": "ACC_SAV",
+      "type": "SUPPORTS",
+      "target": "PAY_UPI"
+    },
+    {
+      "source": "ACC_SAV",
+      "type": "SUPPORTS",
+      "target": "PAY_NEFT"
+    },
+    {
+      "source": "ACC_CUR",
+      "type": "SUPPORTS",
+      "target": "PAY_RTGS"
+    },
+    {
+      "source": "ACC_CUR",
+      "type": "SUPPORTS",
+      "target": "PAY_IMPS"
+    },
+    {
+      "source": "PAY_NEFT",
+      "type": "REQUIRES",
+      "target": "ID_IFSC"
+    },
+    {
+      "source": "PAY_RTGS",
+      "type": "REQUIRES",
+      "target": "ID_IFSC"
+    },
+    {
+      "source": "PAY_IMPS",
+      "type": "USES",
+      "target": "ID_KYC"
+    },
+    {
+      "source": "BANK_SBI",
+      "type": "USES",
+      "target": "ID_KYC"
+    },
+    {
+      "source": "BANK_HDFC",
+      "type": "USES",
+      "target": "ID_KYC"
+    },
+    {
+      "source": "ID_KYC",
+      "type": "MAY_REQUIRE",
+      "target": "ID_PAN"
+    },
+    {
+      "source": "ID_KYC",
+      "type": "MAY_REQUIRE",
+      "target": "ID_AADHAAR"
+    },
+    {
+      "source": "TXN_TRANSFER",
+      "type": "USES",
+      "target": "PAY_NEFT"
+    },
+    {
+      "source": "TXN_TRANSFER",
+      "type": "USES",
+      "target": "PAY_UPI"
+    },
+    {
+      "source": "TXN_DEBIT",
+      "type": "OPPOSITE_OF",
+      "target": "TXN_CREDIT"
+    },
+    {
+      "source": "PROD_LOAN",
+      "type": "HAS_CHARGE",
+      "target": "FEE_INTEREST"
+    },
+    {
+      "source": "PROD_LOAN",
+      "type": "REPAID_BY",
+      "target": "PROD_EMI"
+    },
+    {
+      "source": "ACC_SAV",
+      "type": "GENERATES",
+      "target": "DOC_STATEMENT"
+    },
+    {
+      "source": "ACC_CUR",
+      "type": "GENERATES",
+      "target": "DOC_STATEMENT"
+    },
+    {
+      "source": "TXN_TRANSFER",
+      "type": "HAS_PARTY",
+      "target": "ENT_BEN"
+    }
+  ]
+}
