@@ -1,23 +1,83 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Intelligent Banking Spell Checker</title><link rel="stylesheet" href="/static/style.css"></head>
-<body><main class="wrap"><header><h1>Intelligent Banking Spell Checker</h1><p>English–Hindi • Context-aware • Knowledge Graph-assisted</p></header>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intelligent Banking Spell Checker</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body><main class="wrap">
+<header><h1>Intelligent Banking Spell Checker</h1><p>English–Hindi • Context-aware • Knowledge Graph-assisted</p></header>
 <section class="panel"><label for="inputText">Enter text</label><textarea id="inputText" rows="6" placeholder="I have recived a tranfer in my bank acount."></textarea>
-<div class="controls"><select id="strategy"><option value="kg">Knowledge Graph enhanced</option><option value="baseline">Baseline (lexical + context)</option></select><button id="checkBtn">Check spelling</button></div></section>
+<div class="controls"><select id="strategy"><option value="kg">Knowledge Graph enhanced</option><option value="baseline">Baseline (lexical + context)</option></select><button id="checkBtn" type="button">Check spelling</button></div><p id="message" role="status" aria-live="polite"></p></section>
 <section class="panel"><h2>Results</h2><p><b>Original:</b></p><div id="highlightedOriginal" class="highlight"></div><p><b>Plain text:</b> <span id="original"></span></p><p><b>Corrected:</b> <span id="corrected"></span></p><div id="details"></div></section>
 <footer>Suggestions are decision-support only. Review financial names and amounts before use.</footer></main>
 <script>
-document.getElementById('checkBtn').onclick=async()=>{const text=document.getElementById('inputText').value;
-const strategy=document.getElementById('strategy').value;
-const r=await fetch('/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,strategy})});
-const d=await r.json();document.getElementById('original').textContent=d.original_text;\nconst marked=document.getElementById('highlightedOriginal');marked.textContent='';\nlet chunks=d.original_text; d.tokens.forEach(t=>{const idx=chunks.indexOf(t.token); if(idx>=0){marked.append(document.createTextNode(chunks.slice(0,idx)));const span=document.createElement('mark');span.textContent=t.token;marked.append(span);chunks=chunks.slice(idx+t.token.length);}});marked.append(document.createTextNode(chunks));
-document.getElementById('corrected').textContent=d.corrected_text;
-const box=document.getElementById('details');box.innerHTML='';
-d.tokens.forEach(t=>{const el=document.createElement('div');el.className='item';
-el.innerHTML='<b>'+t.token+'</b> → <b>'+t.corrected+'</b> <small>('+t.status+')</small>';
-const ul=document.createElement('ul');(t.candidates||[]).forEach(c=>{const li=document.createElement('li');
-li.textContent=c.candidate+' | lexical '+c.lexical+' | context '+c.context+' | KG '+c.kg+' | final '+c.score;ul.appendChild(li);const choose=document.createElement('button');choose.textContent='Use '+c.candidate;choose.onclick=()=>{const current=document.getElementById('corrected').textContent;document.getElementById('corrected').textContent=current.replace(t.corrected,c.candidate);fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t.token,choice:c.candidate,decision:'select_alternative'})});};li.appendChild(choose);});
-el.appendChild(ul);const accept=document.createElement('button');accept.textContent='Accept';accept.onclick=()=>fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t.token,choice:t.corrected,decision:'accept'})});
-const reject=document.createElement('button');reject.textContent='Reject';reject.onclick=()=>fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t.token,choice:t.corrected,decision:'reject'})});
-el.append(accept,reject);box.appendChild(el);});};
+const byId = id => document.getElementById(id);
+byId('checkBtn').addEventListener('click', async () => {
+  const text = byId('inputText').value;
+  const strategy = byId('strategy').value;
+  byId('message').textContent = 'Checking…';
+  try {
+    const response = await fetch('/check', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text, strategy})
+    });
+    if (!response.ok) throw new Error(`Server returned ${response.status}`);
+    const data = await response.json();
+    byId('original').textContent = data.original_text;
+    byId('corrected').textContent = data.corrected_text;
+    const marked = byId('highlightedOriginal');
+    marked.replaceChildren();
+    const spans = [];
+    (data.tokens || []).forEach(item => {
+      let from = 0;
+      while (true) {
+        const at = text.indexOf(item.token, from);
+        if (at < 0) break;
+        spans.push({start: at, end: at + item.token.length});
+        from = at + item.token.length;
+      }
+    });
+    spans.sort((a,b) => a.start - b.start);
+    let cursor = 0;
+    spans.forEach(span => {
+      if (span.start < cursor) return;
+      marked.append(document.createTextNode(text.slice(cursor, span.start)));
+      const mark = document.createElement('mark');
+      mark.textContent = text.slice(span.start, span.end);
+      marked.append(mark); cursor = span.end;
+    });
+    marked.append(document.createTextNode(text.slice(cursor)));
+    const details = byId('details'); details.replaceChildren();
+    (data.tokens || []).forEach(item => {
+      const card = document.createElement('div'); card.className = 'item';
+      const heading = document.createElement('p');
+      heading.textContent = `${item.token} → ${item.corrected} (${item.status})`; card.append(heading);
+      const list = document.createElement('ul');
+      (item.candidates || []).forEach(candidate => {
+        const li = document.createElement('li');
+        li.append(document.createTextNode(`${candidate.candidate} | lexical ${candidate.lexical} | context ${candidate.context} | KG ${candidate.kg} | final ${candidate.score} `));
+        const use = document.createElement('button'); use.type = 'button'; use.textContent = `Use ${candidate.candidate}`;
+        use.addEventListener('click', () => {
+          byId('corrected').textContent = byId('corrected').textContent.replace(item.corrected, candidate.candidate);
+          sendFeedback(item.token, candidate.candidate, 'select_alternative');
+        });
+        li.append(use); list.append(li);
+      });
+      card.append(list);
+      const accept = document.createElement('button'); accept.type = 'button'; accept.textContent = 'Accept';
+      accept.addEventListener('click', () => sendFeedback(item.token, item.corrected, 'accept'));
+      const reject = document.createElement('button'); reject.type = 'button'; reject.textContent = 'Reject';
+      reject.addEventListener('click', () => sendFeedback(item.token, item.corrected, 'reject'));
+      card.append(accept, reject); details.append(card);
+    });
+    byId('message').textContent = `Checked successfully. ${data.tokens.length} token(s) flagged.`;
+  } catch (error) {
+    byId('message').textContent = `Could not check text: ${error.message}`;
+    console.error(error);
+  }
+});
+async function sendFeedback(token, choice, decision) {
+  try { await fetch('/feedback', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({token, choice, decision})}); }
+  catch (error) { console.error('Feedback could not be recorded', error); }
+}
 </script></body></html>

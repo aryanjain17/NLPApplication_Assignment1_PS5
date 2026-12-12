@@ -16,3 +16,9 @@ Run `python evaluate.py` from this folder. The evaluation uses the supplied labe
 
 ## Evaluation outputs
 `python evaluate.py` creates per-sentence prediction CSVs and prints metrics. `python perturbation.py` creates `data/kg_perturbation_results.csv` for five graph-fact removals. Visuals are provided in `data/workflow_architecture.png` and `data/banking_knowledge_graph.png`.
+
+## Updated build notes (revision 2)
+- Candidate distance is now Damerau–Levenshtein, covering insertion, deletion, substitution and adjacent transposition.
+- Added common banking typos including `opne` → `open` and `savng` → `saving`.
+- The browser script is formatted as normal multiline JavaScript (no literal `\\n` escapes); it now reports request errors and builds result elements using DOM text nodes.
+- Re-run `python evaluate.py` after every code change. Metrics in the report correspond to the revised code's current evaluation run; rerun them in the university lab and retain that terminal output as evidence.
