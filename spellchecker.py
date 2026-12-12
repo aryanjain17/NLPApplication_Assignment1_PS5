@@ -1,6 +1,6 @@
 """Transparent educational English-Hindi banking spell checker.
 Uses custom Damerau-Levenshtein candidate generation, local context rules and optional KG evidence."""
-import re, json, os
+import re, json, os, unicodedata
 
 GENERAL = set("""i you we they he she it have has had a an the to from in on at of for with through by is are was were be been this that my your please kindly send received transfer account balance payment bank money today yesterday tomorrow want need needs open saving close lose debit debited credit cash using cheque check statement""".split())
 DOMAIN = {
@@ -10,7 +10,7 @@ DOMAIN = {
 "mobile","banking","loan","interest","emi","overdraft","cheque","cheques","atm","swift",
 "branch","customer","payee","refund","invoice","card","pin","otp","rupee","rupees"
 }
-HINDI = set("मेरा खाता बचत चालू बैंक में पैसा भेजा भुगतान प्राप्त हुआ कृपया राशि जमा निकासी हस्तांतरण खाते से खाते में बैंकिंग ऋण ब्याज".split())
+HINDI = set("मेरा मेरी मेरे हम आप यह वह खाता खाते खातों बचत चालू बैंक में है हैं था थी पैसा पैसे भेजा भेजी भुगतान प्राप्त हुआ कृपया राशि जमा निकासी हस्तांतरण बैंकिंग ऋण ब्याज और का की के को से पर".split())
 PROTECTED = {"UPI","NEFT","RTGS","IMPS","IFSC","MICR","KYC","PAN","Aadhaar","SBI","HDFC","ICICI","ATM","OTP","EMI"}
 SEEDS = {
 "acount":["account"], "accont":["account"], "savingss":["savings"], "savngs":["savings"], "savng":["saving"],
@@ -47,6 +47,25 @@ def damerau_levenshtein(a, b):
                 d[i1][j1] + (i - i1 - 1) + 1 + (j - j1 - 1))
         da[a[i - 1]] = i
     return d[len(a) + 1][len(b) + 1]
+
+def tokenize_preserving(text):
+    """Split into words, whitespace and punctuation while keeping Devanagari combining marks attached."""
+    parts, current, current_kind = [], [], None
+    for ch in text:
+        cat = unicodedata.category(ch)
+        if ch.isspace():
+            kind = "space"
+        elif cat[0] in ("L", "N") or (cat[0] == "M" and current_kind == "word"):
+            kind = "word"
+        else:
+            kind = "punct"
+        if current and kind != current_kind:
+            parts.append("".join(current)); current = []
+        current_kind = kind
+        current.append(ch)
+    if current:
+        parts.append("".join(current))
+    return parts
 
 def similarity(a, b):
     return max(0.0, 1 - damerau_levenshtein(a, b) / max(len(a), len(b), 1))
@@ -104,12 +123,12 @@ class SpellEngine:
 
     def correct_text(self, text, strategy="kg"):
         # Keep all whitespace/punctuation exactly as supplied.
-        parts = re.findall(r"\w+|[^\w\s]|\s+", text, flags=re.UNICODE)
+        parts = tokenize_preserving(text)
         out, details = [], []
         for i, token in enumerate(parts):
-            if not re.fullmatch(r"\w+", token, flags=re.UNICODE): out.append(token); continue
+            if not all(unicodedata.category(ch)[0] in ("L", "N", "M") or ch == "_" for ch in token): out.append(token); continue
             low = token.lower(); context = " ".join(parts[max(0, i-5):i+6])
-            protected = token in PROTECTED or token.upper() in PROTECTED or token.istitle()
+            protected = token in PROTECTED or token.upper() in PROTECTED or (token.isascii() and token.istitle())
             known = low in self.lexicon or token in HINDI or protected
             candidates = self.candidates(token, context, strategy) if not known else []
             for pattern, wrong, right in CONTEXT_RULES:

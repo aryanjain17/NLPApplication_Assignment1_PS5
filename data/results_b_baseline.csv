@@ -1,6 +1,6 @@
 id,original,expected,predicted
 1,Please link my saving acount to UPI.,Please link my savings account to UPI.,Please link my saving account to UPI.
-2,मेरे बचत खात में पैसा जमा हुआ।,मेरे बचत खाते में पैसा जमा हुआ।,मेरे बचत खात में पैसा जमा हुआ।
+2,मेरे बचत खात में पैसा जमा हुआ।,मेरे बचत खाते में पैसा जमा हुआ।,मेरे बचत खाता में पैसा जमा हुआ।
 3,I sent money using एनईएफटी to the beneficiary.,I sent money using NEFT to the beneficiary.,I send money using एनईएफटी to the beneficiary.
 4,The IFSC is required for NEFT transfer.,The IFSC is required for NEFT transfer.,The IFSC is required for NEFT transfer.
 5,मेरा SBI में बचत खाता है।,मेरा SBI में बचत खाता है।,मेरा SBI में बचत खाता है।
