@@ -1,0 +1,1 @@
+Virtual Lab screenshots virtual_lab_01.png through virtual_lab_10.png were supplied by the user from the BITS Virtual Lab session. They show the live Flask UI and terminal. The three .txt files are fresh script outputs from the packaging run in the current Python runtime. Do not describe these local script logs as Virtual Lab execution logs.

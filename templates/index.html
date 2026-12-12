@@ -56,6 +56,12 @@ byId('checkBtn').addEventListener('click', async () => {
       (item.candidates || []).forEach(candidate => {
         const li = document.createElement('li');
         li.append(document.createTextNode(`${candidate.candidate} | lexical ${candidate.lexical} | context ${candidate.context} | KG ${candidate.kg} | final ${candidate.score} `));
+        if (candidate.kg_evidence && candidate.kg_evidence.length) {
+          const evidence = document.createElement('small');
+          evidence.className = 'kg-evidence';
+          evidence.textContent = `KG evidence: ${candidate.kg_evidence.join('; ')}`;
+          li.append(document.createElement('br'), evidence);
+        }
         const use = document.createElement('button'); use.type = 'button'; use.textContent = `Use ${candidate.candidate}`;
         use.addEventListener('click', () => {
           byId('corrected').textContent = byId('corrected').textContent.replace(item.corrected, candidate.candidate);

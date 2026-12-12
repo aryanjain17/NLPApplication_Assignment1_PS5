@@ -192,6 +192,17 @@
         "खाता विवरण"
       ],
       "type": "Document"
+    },
+    {
+      "id": "PROD_DEBIT_CARD",
+      "canonical": "Debit Card",
+      "aliases": [
+        "debit card",
+        "card",
+        "डेबिट कार्ड",
+        "कार्ड"
+      ],
+      "type": "BankingInstrument"
     }
   ],
   "relationships": [
@@ -309,6 +320,11 @@
       "source": "TXN_TRANSFER",
       "type": "HAS_PARTY",
       "target": "ENT_BEN"
+    },
+    {
+      "source": "PROD_DEBIT_CARD",
+      "type": "USED_FOR",
+      "target": "TXN_DEBIT"
     }
   ]
 }
